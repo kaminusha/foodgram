@@ -6,6 +6,11 @@ from .models import (
 
 
 # Register your models here.
+class IngredientInRecipeInline(admin.TabularInline):
+    model = IngredientInRecipe
+    extra = 1
+
+
 @admin.register(Tag)
 class TagAdmin(admin.ModelAdmin):
     list_display = ('name', 'slug', 'color')
@@ -20,13 +25,18 @@ class IngredientAdmin(admin.ModelAdmin):
 
 @admin.register(Recipe)
 class RecipeAdmin(admin.ModelAdmin):
-    list_display = ('name', 'author', 'cooking_time')
+    list_display = ('name', 'author', 'cooking_time', 'favorites_count')
     search_fields = ('name', 'text')
     list_filter = ('tags',)
+    inlines = (IngredientInRecipeInline,)
+
+    @admin.display(description='В избранном')
+    def favorites_count(self, obj):
+        return obj.favorited_by.count()
 
 
 @admin.register(IngredientInRecipe)
-class IngredientInRecipeadmin(admin.ModelAdmin):
+class IngredientInRecipeАdmin(admin.ModelAdmin):
     list_display = ('recipe', 'ingredient', 'amount')
 
 
