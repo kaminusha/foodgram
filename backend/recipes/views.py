@@ -1,3 +1,17 @@
-from django.shortcuts import render
+# from django.shortcuts import render
+from rest_framework import viewsets
 
-# Create your views here.
+from .models import Tag, Ingredient
+from .serializers import TagSerializer, IngredientSerializer
+
+
+class TagViewSet(viewsets.ReadOnlyModelViewSet):
+    queryset = Tag.objects.all()
+    serializer_class = TagSerializer
+    pagination_class = None
+
+
+class IngredientViewSet(viewsets.ReadOnlyModelViewSet):
+    queryset = Ingredient.objects.all()
+    serializer_class = IngredientSerializer
+    pagination_class = None
