@@ -140,3 +140,9 @@ dmypy.json
 
 static/
 media/
+
+# Images
+*.webp
+*.png
+*.jpg
+*.jpeg
