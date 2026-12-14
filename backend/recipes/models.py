@@ -10,6 +10,9 @@ class Tag(models.Model):
     slug = models.SlugField('Слаг', max_length=200, unique=True)
     color = models.CharField('Цвет', max_length=7)
 
+    def __str__(self):
+        return self.name
+
     class Meta:
         verbose_name = 'Тег'
         verbose_name_plural = 'Теги'

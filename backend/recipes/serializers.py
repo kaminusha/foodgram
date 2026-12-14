@@ -117,6 +117,26 @@ class RecipeCreateSerializer(serializers.ModelSerializer):
             )
         return recipe
 
+    def update(self, instance, validated_data):
+        items = validated_data.pop('ingredients', None)
+        tags = validated_data.pop('tags', None)
+
+        instance = super().update(instance, validated_data)
+
+        if tags is not None:
+            instance.tags.set(tags)
+        if items is not None:
+            instance.ingredient_items.all().delete()
+            IngredientInRecipe.objects.bulk_create([
+                IngredientInRecipe(
+                    recipe=instance,
+                    ingredient=item['ingredient'],
+                    amount=item['amount'],
+                )
+                for item in items
+            ])
+        return instance
+
     def to_representation(self, instance):
         return RecipeSerializer(
             instance,
