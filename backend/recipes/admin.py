@@ -5,7 +5,6 @@ from .models import (
 )
 
 
-# Register your models here.
 class IngredientInRecipeInline(admin.TabularInline):
     model = IngredientInRecipe
     extra = 1
