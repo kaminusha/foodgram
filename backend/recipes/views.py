@@ -1,6 +1,6 @@
 from django.http import HttpResponse
 from django_filters.rest_framework import DjangoFilterBackend
-from django_filters import FilterSet, AllValuesMultipleFilter, NumberFilter
+from django_filters import FilterSet, AllValuesMultipleFilter, NumberFilter, BooleanFilter
 from rest_framework import viewsets, permissions, status
 from rest_framework.decorators import action
 from rest_framework.generics import get_object_or_404
@@ -37,6 +37,17 @@ class IngredientViewSet(viewsets.ReadOnlyModelViewSet):
 class RecipeFilter(FilterSet):
     tags = AllValuesMultipleFilter(field_name='tags__slug')
     author = NumberFilter(field_name='author__id')
+
+    is_favorited = BooleanFilter(method='filter_is_favorited')
+
+    def filter_is_favorited(self, queryset, name, value):
+        if value and self.request.user.is_authenticated:
+            return queryset.filter(favorited_by__user=self.request.user)
+        return queryset
+
+    class Meta:
+        model = Recipe
+        fields = ['tags', 'author', 'is_favorited']
 
 
 class RecipeViewSet(viewsets.ModelViewSet):
